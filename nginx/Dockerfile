@@ -1,4 +1,4 @@
-FROM alpine/openssl:3.5.9@sha256:9698e7956c08e713265da24c4587205beba3eaa6af2b319d73575d30a6ff033e as ssl
+FROM alpine/openssl:3.5.9@sha256:b5d60ce9b9a318fa4efda9b0cd2111fa1e536342072885e8e2ce37c40f653ed9 as ssl
 RUN openssl genrsa -out /etc/ssl/private/ssl-cert-snakeoil.key 2048
 RUN openssl req -new -key /etc/ssl/private/ssl-cert-snakeoil.key -out /tmp/server.csr -subj "/C=IT/ST=IT/L=Montecarlo/O=Fratres Montecarlo/OU=IT/CN=fratresmontecarlo.org"
 RUN openssl x509 -req -days 3650 -in /tmp/server.csr -signkey /etc/ssl/private/ssl-cert-snakeoil.key -out /etc/ssl/certs/ssl-cert-snakeoil.pem
